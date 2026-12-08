@@ -1,0 +1,2 @@
+create index if not exists appointments_specialty_id_idx on public.appointments(specialty_id);
+create index if not exists appointments_authorization_item_id_idx on public.appointments(authorization_item_id);

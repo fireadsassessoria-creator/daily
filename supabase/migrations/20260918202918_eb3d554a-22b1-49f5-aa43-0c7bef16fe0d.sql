@@ -1,0 +1,1 @@
+revoke all on function public.validate_appointment() from public, anon, authenticated;

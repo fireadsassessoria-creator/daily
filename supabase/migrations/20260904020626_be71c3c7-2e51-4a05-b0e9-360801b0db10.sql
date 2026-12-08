@@ -1,0 +1,1 @@
+revoke execute on function public.log_appointment_event() from public, anon, authenticated;

@@ -1,0 +1,240 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — Daily
+ * Fundo areia suave, superfícies brancas, texto grafite e acento ameixa.
+ * Todas as cores em oklch. Não usar classes de cor literais nos componentes.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-soft: var(--soft);
+  --color-attention: var(--attention);
+  --color-operational: var(--operational);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-confirmed-bg: var(--status-confirmed-bg);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-bg: var(--status-progress-bg);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-completed: var(--status-completed);
+  --color-status-completed-bg: var(--status-completed-bg);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-cancelled-bg: var(--status-cancelled-bg);
+  --color-status-inactive: var(--status-inactive);
+  --color-status-inactive-bg: var(--status-inactive-bg);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-topbar: var(--topbar);
+  --color-topbar-foreground: var(--topbar-foreground);
+  --color-topbar-muted: var(--topbar-muted);
+  --color-topbar-accent: var(--topbar-accent);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-panel: 0 1px 2px oklch(0.25 0.015 330 / 4%), 0 8px 24px oklch(0.25 0.015 330 / 5%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #f7f3ef;
+  --foreground: #2e2933;
+  --surface: oklch(1 0 0);
+  --surface-foreground: #2e2933;
+  --card: oklch(1 0 0);
+  --card-foreground: #2e2933;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #2e2933;
+  --primary: #6d466b;
+  --primary-hover: #5c3a5b;
+  --primary-active: #4d304c;
+  --primary-foreground: #ffffff;
+  --soft: #d49a9a;
+  --attention: #c86b4a;
+  --operational: #607a98;
+  --status-confirmed: #526c89;
+  --status-confirmed-bg: #e9eff5;
+  --status-progress: #95566b;
+  --status-progress-bg: #f5e7ec;
+  --status-pending: #a95535;
+  --status-pending-bg: #f8e7df;
+  --status-completed: #6d466b;
+  --status-completed-bg: #eee6ef;
+  --status-cancelled: #b9383e;
+  --status-cancelled-bg: #fbe8ea;
+  --status-inactive: #77727b;
+  --status-inactive-bg: #efeced;
+  --secondary: #f1eeed;
+  --secondary-foreground: #2e2933;
+  --muted: #f1eeed;
+  --muted-foreground: #6f6872;
+  --accent: #f4e8e7;
+  --accent-foreground: #5c3a5b;
+  --destructive: #b9383e;
+  --destructive-foreground: #ffffff;
+  --warning: #f1ddd4;
+  --warning-foreground: #8d452f;
+  --success: #eadfe9;
+  --success-foreground: #5c3a5b;
+  --border: #e7e0df;
+  --input: #ddd5d4;
+  --ring: #cba8c8;
+  --topbar: #2e2933;
+  --topbar-foreground: #ffffff;
+  --topbar-muted: #d8d1d8;
+  --topbar-accent: #443d48;
+  --overlay: oklch(0.18 0.015 330 / 72%);
+  --chart-1: #6d466b;
+  --chart-2: #d49a9a;
+  --chart-3: #c86b4a;
+  --chart-4: #607a98;
+  --chart-5: #b6afb2;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #2e2933;
+  --sidebar-primary: #6d466b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4e8e7;
+  --sidebar-accent-foreground: #5c3a5b;
+  --sidebar-border: #e7e0df;
+  --sidebar-ring: #cba8c8;
+}
+
+.dark {
+  --background: oklch(0.19 0.012 240);
+  --foreground: oklch(0.96 0.005 95);
+  --surface: oklch(0.23 0.014 240);
+  --surface-foreground: oklch(0.96 0.005 95);
+  --card: oklch(0.24 0.014 240);
+  --card-foreground: oklch(0.96 0.005 95);
+  --popover: oklch(0.24 0.014 240);
+  --popover-foreground: oklch(0.96 0.005 95);
+  --primary: oklch(0.72 0.08 330);
+  --primary-foreground: oklch(0.2 0.02 200);
+  --secondary: oklch(0.3 0.02 240);
+  --secondary-foreground: oklch(0.96 0.005 95);
+  --muted: oklch(0.3 0.02 240);
+  --muted-foreground: oklch(0.72 0.02 240);
+  --accent: oklch(0.34 0.04 330);
+  --accent-foreground: oklch(0.93 0.02 330);
+  --destructive: oklch(0.66 0.18 27);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --warning: oklch(0.78 0.11 82);
+  --warning-foreground: oklch(0.22 0.03 70);
+  --success: oklch(0.72 0.08 330);
+  --success-foreground: oklch(0.96 0.01 330);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.76 0.07 330);
+  --topbar: #2e2933;
+  --topbar-foreground: oklch(0.965 0.003 145);
+  --topbar-muted: oklch(0.74 0.008 220);
+  --topbar-accent: oklch(0.27 0.012 220);
+  --overlay: oklch(0.08 0.005 220 / 80%);
+  --sidebar: oklch(0.23 0.014 240);
+  --sidebar-foreground: oklch(0.96 0.005 95);
+  --sidebar-primary: oklch(0.72 0.08 330);
+  --sidebar-primary-foreground: oklch(0.2 0.02 200);
+  --sidebar-accent: oklch(0.34 0.04 330);
+  --sidebar-accent-foreground: oklch(0.93 0.02 330);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.72 0.08 330);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-feature-settings: "cv02", "cv03", "cv04";
+    min-width: 0;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    color-scheme: light;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+  }
+}
+
+/* Esconde a barra de rolagem inferior; a agenda usa a barra duplicada no topo. */
+@utility no-scrollbar-x {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

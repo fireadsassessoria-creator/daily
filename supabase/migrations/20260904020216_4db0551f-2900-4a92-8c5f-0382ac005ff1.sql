@@ -1,0 +1,10 @@
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'pacientes.ver';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'pacientes.criar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'pacientes.editar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'pacientes.inativar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'agenda.ver';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'agenda.criar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'agenda.editar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'agenda.cancelar';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'agenda.chegada';
+ALTER TYPE public.app_permission ADD VALUE IF NOT EXISTS 'disponibilidade.gerenciar';

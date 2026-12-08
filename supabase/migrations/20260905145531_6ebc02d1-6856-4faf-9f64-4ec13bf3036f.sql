@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.is_clinic_linked(uuid) TO authenticated;
